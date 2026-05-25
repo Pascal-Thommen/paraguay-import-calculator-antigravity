@@ -41,27 +41,27 @@ app.add_middleware(
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
 DEFAULT_IMPORTACION = [
-    LineItemIn(descripcion="Derecho Aduanero",        betrag=DAI_DEFAULT * 100, aufteilung="wert", impuesto="Exento"),
-    LineItemIn(descripcion="Servicio de Valoración Aduanera", betrag=0,         aufteilung="wert", impuesto="Exento"),
-    LineItemIn(descripcion="INDI",                    betrag=INDI_RATE * 100,   aufteilung="wert", impuesto="Exento"),
-    LineItemIn(descripcion="Percepción de IRE",       betrag=IRE_PERCEPCION * 100, aufteilung="wert", impuesto="Anticipo IRE"),
-    LineItemIn(descripcion="Impuesto Selectivo al Consumo", betrag=ISC_RATE * 100, aufteilung="wert", impuesto="Exento"),
-    LineItemIn(descripcion="IVA",                     betrag=IVA_RATE * 100,    aufteilung="wert", impuesto="IVA CF"),
-    LineItemIn(descripcion="Canon Informático por uso del sistema Sofía", betrag=50000, aufteilung="wert", impuesto="Exento"),
-    LineItemIn(descripcion="Visación consular según comprobante", betrag=30000,  aufteilung="wert", impuesto="Exento"),
-    LineItemIn(descripcion="Tasa Portuaria según comprobante", betrag=0,         aufteilung="masseinheit", impuesto="10%"),
-    LineItemIn(descripcion="Fotocopias según comprobante", betrag=5000,          aufteilung="wert", impuesto="10%"),
-    LineItemIn(descripcion="Gastos de Estiba / Desestiba", betrag=25000,         aufteilung="masseinheit", impuesto="10%"),
-    LineItemIn(descripcion="Honorarios del Despachante", betrag=150000,          aufteilung="wert", impuesto="10%"),
+    {"descripcion": "Derecho Aduanero",        "betrag": DAI_DEFAULT * 100, "aufteilung": "wert", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Servicio de Valoración Aduanera", "betrag": 0,         "aufteilung": "wert", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "INDI",                    "betrag": INDI_RATE * 100,   "aufteilung": "wert", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Percepción de IRE",       "betrag": IRE_PERCEPCION * 100, "aufteilung": "wert", "impuesto": "Anticipo IRE", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Impuesto Selectivo al Consumo", "betrag": ISC_RATE * 100, "aufteilung": "wert", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "IVA",                     "betrag": IVA_RATE * 100,    "aufteilung": "wert", "impuesto": "IVA CF", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Canon Informático por uso del sistema Sofía", "betrag": 50000, "aufteilung": "wert", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Visación consular según comprobante", "betrag": 30000,  "aufteilung": "wert", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Tasa Portuaria según comprobante", "betrag": 0,         "aufteilung": "masseinheit", "impuesto": "10%", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Fotocopias según comprobante", "betrag": 5000,          "aufteilung": "wert", "impuesto": "10%", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Gastos de Estiba / Desestiba", "betrag": 25000,         "aufteilung": "masseinheit", "impuesto": "10%", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Honorarios del Despachante", "betrag": 150000,          "aufteilung": "wert", "impuesto": "10%", "cantidad": 1, "peso_volumen": 0},
 ]
 
 DEFAULT_FLETE = [
-    LineItemIn(descripcion="Flete internacional", betrag=0, aufteilung="masseinheit", impuesto="Exento", cantidad=1),
-    LineItemIn(descripcion="Seguro",              betrag=0, aufteilung="wert",        impuesto="Exento", cantidad=1),
+    {"descripcion": "Flete internacional", "betrag": 0, "aufteilung": "masseinheit", "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
+    {"descripcion": "Seguro",              "betrag": 0, "aufteilung": "wert",        "impuesto": "Exento", "cantidad": 1, "peso_volumen": 0},
 ]
 
 DEFAULT_NACIONAL = [
-    LineItemIn(descripcion="Flete", betrag=0, aufteilung="masseinheit", impuesto="10%"),
+    {"descripcion": "Flete", "betrag": 0, "aufteilung": "masseinheit", "impuesto": "10%", "cantidad": 1, "peso_volumen": 0},
 ]
 
 
@@ -211,9 +211,9 @@ def compute_calculation(calc_id: int):
             currency_flete=ci.get("currency_flete", "USD"),
             exchange_rate_flete=ci.get("exchange_rate_flete", 7000.0),
             proveedor=[_to_line_item(r) for r in proveedor],
-            flete=flete if flete else [_to_line_item(f) for f in DEFAULT_FLETE],
-            importacion=importacion if importacion else [_to_line_item(i) for i in DEFAULT_IMPORTACION],
-            costo_nacional=nacional if nacional else [_to_line_item(n) for n in DEFAULT_NACIONAL],
+            flete=[_to_line_item(r) for r in flete] if flete else [_to_line_item(f) for f in DEFAULT_FLETE],
+            importacion=[_to_line_item(r) for r in importacion] if importacion else [_to_line_item(i) for i in DEFAULT_IMPORTACION],
+            costo_nacional=[_to_line_item(r) for r in nacional] if nacional else [_to_line_item(n) for n in DEFAULT_NACIONAL],
         )
 
         # Run engine

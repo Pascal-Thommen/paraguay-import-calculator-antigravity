@@ -144,6 +144,10 @@ def calculate(inputs: CalcInputs) -> CalcResult:
             # Seguro-Zeile: overwrite with calculated seguro
             betrag_pyg = seguro_gs
             out.betrag = seguro_currency
+        elif item.aufteilung == "masseinheit":
+            betrag_pyg = item.betrag * inputs.exchange_rate_flete * total_peso_volumen
+        elif item.aufteilung == "cantidad":
+            betrag_pyg = item.betrag * inputs.exchange_rate_flete * total_cantidad
         else:
             betrag_pyg = item.betrag * inputs.exchange_rate_flete
 

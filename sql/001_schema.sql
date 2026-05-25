@@ -109,6 +109,8 @@ CREATE TABLE IF NOT EXISTS importacion_items (
     betrag          REAL NOT NULL DEFAULT 0.0,
     aufteilung      TEXT NOT NULL DEFAULT 'wert',
     impuesto        TEXT NOT NULL DEFAULT 'Exento',       -- Exento | IVA CF | Anticipo IRE | 10%
+    cantidad        REAL NOT NULL DEFAULT 1.0,
+    peso_volumen    REAL NOT NULL DEFAULT 0.0,
 
     betrag_sin_iva  REAL NOT NULL DEFAULT 0.0,
     costo_gs        REAL NOT NULL DEFAULT 0.0,
@@ -126,8 +128,10 @@ CREATE TABLE IF NOT EXISTS costo_nacional_items (
 
     descripcion     TEXT NOT NULL DEFAULT '',             -- "Flete", etc.
     betrag          REAL NOT NULL DEFAULT 0.0,
-    aufteilung      TEXT NOT NULL DEFAULT 'maseinheit',
+    aufteilung      TEXT NOT NULL DEFAULT 'masseinheit',
     impuesto        TEXT NOT NULL DEFAULT '10%',
+    cantidad        REAL NOT NULL DEFAULT 1.0,
+    peso_volumen    REAL NOT NULL DEFAULT 0.0,
 
     betrag_sin_iva  REAL NOT NULL DEFAULT 0.0,
     costo_gs        REAL NOT NULL DEFAULT 0.0,

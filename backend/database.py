@@ -6,8 +6,11 @@ import sqlite3
 import os
 from pathlib import Path
 
-DB_DIR = Path(os.environ.get("DB_DIR", Path(__file__).resolve().parent.parent / "sql"))
-DB_PATH = os.environ.get("DATABASE_URL", str(DB_DIR / "paraguay_calc.db"))
+SCHEMA_DIR = Path(os.environ.get("SCHEMA_DIR", Path(__file__).resolve().parent / "sql"))
+DATA_DIR = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parent / "data"))
+DB_PATH = os.environ.get("DATABASE_URL", str(DATA_DIR / "paraguay_calc.db"))
+# Ensure data directory exists
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def get_connection() -> sqlite3.Connection:
@@ -21,7 +24,7 @@ def get_connection() -> sqlite3.Connection:
 
 def init_db():
     """Run schema migration. Called once at startup."""
-    schema_path = DB_DIR / "001_schema.sql"
+    schema_path = SCHEMA_DIR / "001_schema.sql"
     if not schema_path.exists():
         # Fallback: look for sql dir relative to cwd
         schema_path = Path("sql") / "001_schema.sql"
